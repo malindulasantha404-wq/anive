@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary Boobieeeee</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0; padding:0; font-family:'Arial',sans-serif; background:linear-gradient(120deg,#0b1e40,#4b0f60); overflow:hidden; display:flex; flex-direction:column; align-items:center; min-height:100vh; position:relative;
+}
+
+/* Stars */
+.star {position:absolute; border-radius:50%; background:radial-gradient(circle,white 0%,rgba(255,255,255,0) 70%); width:2px; height:2px; opacity:0.3; animation:twinkle 2s infinite alternate; pointer-events:none;}
+@keyframes twinkle{0%{opacity:0.3;}50%{opacity:1;}100%{opacity:0.3;}}
+
+/* Fireworks canvas */
+canvas{position:fixed; top:0; left:0; z-index:-1;}
+
+/* Heading */
+.heading{font-family:'Great Vibes',cursive; font-weight:bold; font-size:4em; color:#fff; text-shadow:0 0 4px rgba(255,182,193,0.5),0 0 8px rgba(255,182,193,0.3); margin-top:30px; text-align:center; z-index:2; animation:floatHeading 4s ease-in-out infinite, glowPulse 3s ease-in-out infinite;}
+@keyframes floatHeading{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes glowPulse{0%,100%{text-shadow:0 0 4px rgba(255,182,193,0.5),0 0 8px rgba(255,182,193,0.3);}50%{text-shadow:0 0 8px rgba(255,182,193,0.8),0 0 16px rgba(255,182,193,0.6);}}
+
+/* Paragraph */
+.paragraph{font-family:'Dancing Script',cursive;font-size:1.8em;color:#FFD27F;text-align:center;margin-top:20px;max-width:90%;line-height:1.6;white-space:pre-wrap;opacity:0; animation:floatElement 4s ease-in-out infinite; animation-delay:3.5s;}
+.letter{opacity:0;display:inline-block;animation:fadeInLetter 0.5s forwards;}
+@keyframes fadeInLetter{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+@keyframes floatElement{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+.mute-btn{position:absolute;bottom:20px;right:20px;background:rgba(255,255,255,0.6);padding:10px 15px;border-radius:20px;font-family:'Dancing Script',cursive;font-size:1em;cursor:pointer; z-index:2;}
+
+/* Timer */
+#daysCounter{position:absolute;bottom:60px;font-family:'Press Start 2P',sans-serif;color:#FFD27F;text-align:center; z-index:2; font-size:1.3em; text-shadow:0 0 8px #FFD27F, 0 0 16px #FFB347, 0 0 24px #FFD27F; animation:sparkle 2s infinite alternate;}
+@keyframes sparkle{0%{text-shadow:0 0 8px #FFD27F,0 0 16px #FFB347;}50%{text-shadow:0 0 16px #FFD27F,0 0 24px #FFB347;}100%{text-shadow:0 0 8px #FFD27F,0 0 16px #FFB347;}}
+
+/* Surprise bouquet */
+.bouquet{width:300px; max-width:90vw; margin-top:20px; z-index:1; opacity:0; position:relative; display:none; animation:fadeInBouquet 2s ease forwards, floatBouquet 4s ease-in-out infinite, shimmerBouquet 3s linear infinite;}
+@keyframes fadeInBouquet{from{opacity:0;transform:scale(0.95);}to{opacity:1;transform:scale(1);}}
+@keyframes floatBouquet{0%,100%{transform:translateY(0px) scale(1);}50%{transform:translateY(15px) scale(1.02);}}
+@keyframes shimmerBouquet{0%{filter:brightness(1);}50%{filter:brightness(1.3);}100%{filter:brightness(1);}}
+
+#extraMessage{text-align:center;font-family:'Great Vibes',cursive;font-size:2em;color:#FF6B81;opacity:0; animation:floatLove 3s ease-in-out infinite, shimmerLove 2s linear infinite;}
+@keyframes floatLove{0%,100%{transform:translateY(0px);}50%{transform:translateY(-10px);}}
+@keyframes shimmerLove{0%{text-shadow:0 0 5px #FF6B81;}50%{text-shadow:0 0 15px #FF9AA2;}100%{text-shadow:0 0 5px #FF6B81;}}
+
+/* Fairy dust */
+.fairyDust { position: absolute; width: 4px; height: 4px; background: radial-gradient(circle, #fff, rgba(255,255,255,0)); border-radius: 50%; pointer-events: none; opacity: 0.7; }
+
+/* Surprise button */
+#secretBtn{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  background:linear-gradient(45deg,#FF6B81,#FFB347);
+  border:none; padding:15px 25px; border-radius:25px;
+  font-family:'Great Vibes',cursive; font-size:1.8em; color:#fff; cursor:pointer;
+  box-shadow:0 0 20px rgba(255,182,193,0.6); z-index:2;
+  animation:bounce 2s infinite;
+  transition:0.3s;
+}
+#secretBtn:hover{transform:translate(-50%,-50%) scale(1.1); box-shadow:0 0 30px rgba(255,182,193,0.8);}
+@keyframes bounce{0%,100%{transform:translate(-50%,-50%) translateY(0);}50%{transform:translate(-50%,-50%) translateY(-15px);}}
+
+/* Falling hearts */
+.heart {
+  position: absolute;
+  width: 12px; height: 12px;
+  background: red;
+  transform: rotate(45deg);
+  left: 0; top: -20px;
+  z-index: 0; /* above canvas but behind content */
+}
+.heart:before,
+.heart:after {
+  content: "";
+  position: absolute;
+  width: 12px; height: 12px;
+  background: red;
+  border-radius: 50%;
+}
+.heart:before { top: -6px; left: 0; }
+.heart:after { left: -6px; top: 0; }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="heading">Happy Anniversary Boobieeeee! ❤️</div>
+<div class="paragraph" id="message"></div>
+
+<img src="red-rose-bouquet.png" alt="Red Rose Bouquet" class="bouquet" id="bouquet">
+<div class="paragraph" id="extraMessage"></div>
+<div id="daysCounter"></div>
+
+<button id="secretBtn">Click for Surprise 💖</button>
+<button class="mute-btn" id="muteBtn">Play Music</button>
+<audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+<script>
+// Stars
+for(let i=0;i<150;i++){
+  let s=document.createElement('div');s.className='star';s.style.width=s.style.height=(Math.random()*3+1)+'px';
+  s.style.top=Math.random()*window.innerHeight+'px';
+  s.style.left=Math.random()*window.innerWidth+'px';
+  s.style.animationDuration=(1+Math.random()*3)+'s';document.body.appendChild(s);
+}
+
+// Music
+const bgMusic=document.getElementById('bgMusic'), muteBtn=document.getElementById('muteBtn');
+muteBtn.addEventListener('click',()=>{if(bgMusic.paused){bgMusic.play().catch(()=>alert("Tap to play on iPhone"));muteBtn.innerText='Mute';}else{bgMusic.pause();muteBtn.innerText='Play Music';}});
+
+// Typing message
+const messageText="Happy Anniversary, my love! Every day with you is a blessing. Here’s to more love, laughter, and memories together. I am grateful for every moment we share.";
+function typeMessageFade(text,el,delay=100){el.style.opacity=1;for(let i=0;i<text.length;i++){let span=document.createElement('span');span.className='letter';span.textContent=text[i];span.style.animationDelay=(i*delay/1000)+'s';el.appendChild(span);}}
+setTimeout(()=>typeMessageFade(messageText,document.getElementById("message"),100),3500);
+
+// Timer
+const daysCounter=document.getElementById("daysCounter");
+function updateLoveTimer(){
+  const start=new Date("2023-08-16T00:00:00");const now=new Date();
+  let y=now.getFullYear()-start.getFullYear();
+  let m=now.getMonth()-start.getMonth();
+  let d=now.getDate()-start.getDate();
+  let h=now.getHours()-start.getHours();
+  let min=now.getMinutes()-start.getMinutes();
+  let s=now.getSeconds()-start.getSeconds();
+  if(s<0){s+=60;min--;} if(min<0){min+=60;h--;} if(h<0){h+=24;d--;} if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();} if(m<0){m+=12;y--;}
+  daysCounter.textContent=`Together since 2023-08-16: ${y}y ${m}m ${d}d ${h}h ${min}m ${s}s ❤️`;
+}
+setInterval(updateLoveTimer,1000); updateLoveTimer();
+
+// Surprise bouquet
+const bouquet=document.getElementById("bouquet");
+const extraMessage=document.getElementById("extraMessage");
+const secretBtn=document.getElementById("secretBtn");
+secretBtn.addEventListener("click",()=>{
+  secretBtn.style.display='none';
+  bouquet.style.display='block';
+  extraMessage.textContent="";
+  setTimeout(()=>{
+    bouquet.style.opacity=1;
+    extraMessage.style.opacity=1;
+    extraMessage.textContent="I love you ❤️";
+  },200);
+});
+
+// Fairy dust
+let dusts=[];
+function createFairyDust(){
+  if(bouquet.style.display==='block'){
+    const rect=bouquet.getBoundingClientRect();
+    const fairy=document.createElement('div'); fairy.className='fairyDust';
+    fairy.x=rect.left+Math.random()*rect.width; fairy.y=rect.top+Math.random()*rect.height;
+    fairy.speedY=0.5+Math.random()*1;
+    document.body.appendChild(fairy); dusts.push(fairy);
+  }
+}
+setInterval(createFairyDust,200);
+function animateDust(){
+  dusts.forEach((d,i)=>{
+    d.y -= d.speedY; d.style.left=d.x+'px'; d.style.top=d.y+'px';
+    if(d.y < -10){d.remove(); dusts.splice(i,1);}
+  });
+  requestAnimationFrame(animateDust);
+}
+animateDust();
+
+// Fireworks canvas
+const canvas=document.getElementById('fireworks'); 
+const ctx=canvas.getContext('2d'); 
+let W=canvas.width=window.innerWidth, H=canvas.height=window.innerHeight;
+window.addEventListener('resize',()=>{ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; });
+const fireworksArr=[], particlesArr=[];
+
+// Particle class
+class Particle{
+  constructor(x,y,color,size=2){
+    this.x=x; this.y=y; this.color=color;
+    this.velX=(Math.random()*8-4);
+    this.velY=(Math.random()*8-4);
+    this.size = size;
+    this.alpha=1; this.decay=0.015+Math.random()*0.01; 
+  }
+  update(){this.x+=this.velX; this.y+=this.velY; this.alpha-=this.decay;}
+  draw(){
+    if(this.alpha>0){
+      ctx.globalAlpha=this.alpha;
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+      ctx.fillStyle=this.color;
+      ctx.fill();
+      ctx.globalAlpha=1;
+    }
+  }
+}
+
+// Automatic fireworks
+class Firework{
+  constructor(x,y){
+    const colors = ["#FF6B81","#FFB347","#FFD27F","#FF9AA2","#FF5C8D"];
+    this.color = colors[Math.floor(Math.random()*colors.length)];
+    this.exploded=false;
+    this.trail=[];
+    this.x = x!==undefined?x:Math.random()*W;
+    this.y = y!==undefined?y:H;
+    this.targetY = Math.random()*H/2;
+    this.velY = -5;
+  }
+  update(){
+    if(!this.exploded){
+      this.trail.push({x:this.x, y:this.y});
+      if(this.trail.length>5) this.trail.shift();
+      this.y += this.velY;
+      if(this.y <= this.targetY){
+        this.exploded = true;
+        for(let i=0;i<60;i++){
+          const size = Math.random()*2 + 1;
+          particlesArr.push(new Particle(this.x,this.y,this.color,size));
+        }
+      }
+    }
+  }
+  draw(){
+    if(!this.exploded){
+      ctx.beginPath();
+      for(let i=0;i<this.trail.length;i++){
+        ctx.globalAlpha = i/this.trail.length;
+        ctx.arc(this.trail[i].x,this.trail[i].y,2,0,Math.PI*2);
+        ctx.fillStyle=this.color;
+        ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      ctx.beginPath(); ctx.arc(this.x,this.y,3,0,Math.PI*2); ctx.fillStyle=this.color; ctx.fill();
+    }
+  }
+}
+
+// Animate canvas
+function animate(){
+  ctx.fillStyle='rgba(0,0,0,0.2)'; ctx.fillRect(0,0,W,H);
+
+  if(Math.random()<0.03) fireworksArr.push(new Firework());
+
+  fireworksArr.forEach((f,i)=>{f.update(); f.draw(); if(f.exploded) fireworksArr.splice(i,1);});
+  particlesArr.forEach((p,i)=>{p.update(); p.draw(); if(p.alpha<=0) particlesArr.splice(i,1);});
+  requestAnimationFrame(animate);
+}
+animate();
+
+// 🎉 Party popper particles on click
+document.addEventListener('click', (e)=>{
+  for(let i=0;i<40;i++){
+    const p = new Particle(e.clientX, e.clientY, `hsl(${Math.random()*360},80%,60%)`, 3);
+    p.velX = (Math.random()-0.5)*6;
+    p.velY = (Math.random()-0.5)*6;
+    particlesArr.push(p);
+  }
+});
+
+// Falling hearts
+let heartsArr=[];
+function createHeart(){
+  const h = document.createElement('div'); h.className='heart';
+  h.style.left = Math.random()*window.innerWidth+'px';
+  h.style.top = '-20px';
+  h.speedY = 0.5+Math.random()*1.2;
+  document.body.appendChild(h); heartsArr.push(h);
+}
+setInterval(createHeart, 800);
+
+function animateHearts(){
+  heartsArr.forEach((h,i)=>{
+    h.style.top = parseFloat(h.style.top) + h.speedY + 'px';
+    if(parseFloat(h.style.top) > window.innerHeight){ h.remove(); heartsArr.splice(i,1);}
+  });
+  requestAnimationFrame(animateHearts);
+}
+animateHearts();
+
+</script>
+</body>
+</html>
